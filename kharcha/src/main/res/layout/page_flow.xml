@@ -1,0 +1,207 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView style="@style/KTitle" android:text="Money flow" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/fl_prev" style="@style/KIconBtn" android:text="&#8249;" />
+
+            <TextView
+                android:id="@+id/fl_month"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:textColor="@color/text"
+                android:textSize="16sp" />
+
+            <TextView android:id="@+id/fl_next" style="@style/KIconBtn" android:text="&#8250;" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KCard" android:layout_marginTop="14dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/KLabel" android:text="Money in" />
+
+                    <TextView android:id="@+id/fl_in" style="@style/KMid" android:textColor="@color/accent" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/KLabel" android:text="Money out" />
+
+                    <TextView android:id="@+id/fl_out" style="@style/KMid" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginBottom="12dp"
+                android:layout_marginTop="14dp"
+                android:background="@color/line" />
+
+            <TextView android:id="@+id/fl_net" style="@style/KSub" android:layout_marginTop="0dp" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/KCard" android:layout_marginTop="12dp">
+
+            <TextView style="@style/KLabel" android:text="Where the money out went" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView style="@style/KRowLabel" android:text="Your own spends" />
+
+                <TextView android:id="@+id/fl_mine" style="@style/KRowValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView style="@style/KRowLabel" android:text="Paid for others (splits)" />
+
+                <TextView android:id="@+id/fl_others" style="@style/KRowValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView style="@style/KRowLabel" android:text="Lent" />
+
+                <TextView android:id="@+id/fl_lent" style="@style/KRowValue" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="horizontal">
+
+                <TextView style="@style/KRowLabel" android:text="Not counted (transfers)" />
+
+                <TextView android:id="@+id/fl_excl" style="@style/KRowValue" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout style="@style/KCard" android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/KLabel" android:text="Owed to you" />
+
+                    <TextView android:id="@+id/fl_owed" style="@style/KMid" android:textColor="@color/accent" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView style="@style/KLabel" android:text="You owe" />
+
+                    <TextView android:id="@+id/fl_iowe" style="@style/KMid" android:textColor="@color/warn" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/fl_dues"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/fl_add_due"
+                style="@style/KGhost"
+                android:layout_marginTop="6dp"
+                android:text="+ Add who owes whom" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                style="@style/KLabel"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Money in this month" />
+
+            <TextView android:id="@+id/fl_add_income" style="@style/KLink" android:text="+ Add income" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/fl_income"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/fl_income_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:padding="20dp"
+            android:text="Nothing received this month yet."
+            android:textColor="@color/text3"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="16dp"
+        android:paddingBottom="28dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView android:id="@+id/et_back" style="@style/KIconBtn" android:text="&#8249;" />
+
+            <TextView
+                android:id="@+id/et_title"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="12dp"
+                android:layout_weight="1"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/et_delete"
+                style="@style/KLink"
+                android:text="Delete"
+                android:textColor="@color/red"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <TextView style="@style/KLabel" android:layout_marginTop="20dp" android:text="Amount" />
+
+        <EditText
+            android:id="@+id/et_amount"
+            style="@style/KInput"
+            android:fontFamily="sans-serif-medium"
+            android:hint="0"
+            android:inputType="numberDecimal"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/et_when"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:paddingBottom="4dp"
+            android:paddingTop="4dp"
+            android:textColor="@color/text2"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/et_merchant_label"
+            style="@style/KLabel"
+            android:layout_marginTop="16dp" />
+
+        <EditText
+            android:id="@+id/et_merchant"
+            style="@style/KInput"
+            android:inputType="textCapWords"
+            android:maxLines="1" />
+
+        <LinearLayout
+            android:id="@+id/et_out_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="This money was" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/et_k_spend" style="@style/KSeg" android:text="My spend" />
+
+                <TextView
+                    android:id="@+id/et_k_lent"
+                    style="@style/KSeg"
+                    android:layout_marginLeft="8dp"
+                    android:text="Lent" />
+
+                <TextView
+                    android:id="@+id/et_k_excl"
+                    style="@style/KSeg"
+                    android:layout_marginLeft="8dp"
+                    android:text="Not a spend" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/et_kind_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="@color/text3"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:id="@+id/et_tag_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="Tag" />
+
+                <com.kharcha.app.ui.FlowLayout
+                    android:id="@+id/et_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/et_split_box"
+                style="@style/KCard"
+                android:layout_marginTop="22dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Paid for a group?"
+                            android:textColor="@color/text"
+                            android:textSize="15sp" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="Only your share counts as your spend"
+                            android:textColor="@color/text3"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <Switch
+                        android:id="@+id/et_split"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/et_split_inner"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView style="@style/KLabel" android:layout_marginTop="16dp" android:text="My share" />
+
+                    <EditText
+                        android:id="@+id/et_share"
+                        style="@style/KInput"
+                        android:inputType="numberDecimal" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/et_div2" style="@style/KSeg" android:text="&#247; 2" />
+
+                        <TextView
+                            android:id="@+id/et_div3"
+                            style="@style/KSeg"
+                            android:layout_marginLeft="8dp"
+                            android:text="&#247; 3" />
+
+                        <TextView
+                            android:id="@+id/et_div4"
+                            style="@style/KSeg"
+                            android:layout_marginLeft="8dp"
+                            android:text="&#247; 4" />
+
+                        <TextView
+                            android:id="@+id/et_div5"
+                            style="@style/KSeg"
+                            android:layout_marginLeft="8dp"
+                            android:text="&#247; 5" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/et_others"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:textColor="@color/text2"
+                        android:textSize="13sp" />
+
+                    <EditText
+                        android:id="@+id/et_split_person"
+                        style="@style/KInput"
+                        android:layout_marginTop="10dp"
+                        android:hint="Who owes you? (optional, adds to Owed to you)"
+                        android:inputType="textCapWords"
+                        android:maxLines="1" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/et_lent_box"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="Lent to" />
+
+                <EditText
+                    android:id="@+id/et_lent_person"
+                    style="@style/KInput"
+                    android:hint="Name"
+                    android:inputType="textCapWords"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="Trip / group" />
+
+            <TextView
+                android:id="@+id/et_trip"
+                style="@style/KInput"
+                android:foreground="?android:attr/selectableItemBackground" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/et_in_box"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="This money is" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/et_i_income" style="@style/KSeg" android:text="Income" />
+
+                <TextView
+                    android:id="@+id/et_i_excl"
+                    style="@style/KSeg"
+                    android:layout_marginLeft="8dp"
+                    android:text="Not income" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Use Not income for friends paying you back, refunds of shared bills or moving money between your own accounts."
+                android:textColor="@color/text3"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <TextView style="@style/KLabel" android:layout_marginTop="22dp" android:text="Note" />
+
+        <EditText
+            android:id="@+id/et_note"
+            style="@style/KInput"
+            android:hint="Optional"
+            android:inputType="textCapSentences" />
+
+        <TextView
+            android:id="@+id/et_sms"
+            style="@style/KCard"
+            android:layout_marginTop="22dp"
+            android:textColor="@color/text3"
+            android:textIsSelectable="true"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/et_save"
+            style="@style/KButton"
+            android:layout_marginTop="26dp"
+            android:text="Save" />
+    </LinearLayout>
+</ScrollView>

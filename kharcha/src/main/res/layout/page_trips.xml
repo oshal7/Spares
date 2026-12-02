@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="16dp"
+        android:paddingRight="16dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="24dp">
+
+        <TextView style="@style/KTitle" android:text="Trips &amp; groups" />
+
+        <TextView
+            style="@style/KSub"
+            android:text="Start one when you leave. Everything you spend until you end it lands inside automatically." />
+
+        <LinearLayout
+            android:id="@+id/tr_active"
+            style="@style/KCard"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/bg_banner_green"
+            android:visibility="gone">
+
+            <TextView style="@style/KLabel" android:text="On right now" android:textColor="@color/accent" />
+
+            <TextView
+                android:id="@+id/tr_active_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/text"
+                android:textSize="20sp" />
+
+            <TextView android:id="@+id/tr_active_total" style="@style/KBig" />
+
+            <TextView android:id="@+id/tr_active_sub" style="@style/KSub" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tr_open"
+                    style="@style/KGhost"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="See spends" />
+
+                <TextView
+                    android:id="@+id/tr_end"
+                    style="@style/KButton"
+                    android:layout_width="0dp"
+                    android:layout_marginLeft="10dp"
+                    android:layout_weight="1"
+                    android:text="End trip" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal">
+
+            <TextView
+                android:id="@+id/tr_start"
+                style="@style/KButton"
+                android:layout_width="0dp"
+                android:layout_weight="1"
+                android:text="Start a trip" />
+
+            <TextView
+                android:id="@+id/tr_past"
+                style="@style/KGhost"
+                android:layout_width="0dp"
+                android:layout_marginLeft="10dp"
+                android:layout_weight="1"
+                android:text="+ Past trip" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/KLabel"
+            android:layout_marginTop="26dp"
+            android:text="All trips" />
+
+        <LinearLayout
+            android:id="@+id/tr_list"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:orientation="vertical" />
+
+        <TextView
+            android:id="@+id/tr_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:padding="20dp"
+            android:gravity="center"
+            android:text="No trips yet. Add a past one, like Gokarna, with its dates and its spends get pulled in."
+            android:textColor="@color/text3"
+            android:textSize="14sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</ScrollView>

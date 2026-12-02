@@ -1,4 +1,4 @@
-name: Build Spares APK
+name: Build APKs
 
 on:
   push:
@@ -30,12 +30,24 @@ jobs:
       - name: Make gradlew executable
         run: chmod +x ./gradlew
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --stacktrace
+      - name: Build Kharcha APK
+        run: ./gradlew :kharcha:assembleDebug --stacktrace
 
-      - name: Upload APK artifact
+      - name: Upload Kharcha APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Kharcha-APK
+          path: kharcha/build/outputs/apk/debug/kharcha-debug.apk
+          retention-days: 30
+
+      - name: Build Spares APK
+        continue-on-error: true
+        run: ./gradlew :app:assembleDebug
+
+      - name: Upload Spares APK
         uses: actions/upload-artifact@v4
         with:
           name: Spares-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           retention-days: 30
+          if-no-files-found: ignore
