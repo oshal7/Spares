@@ -4,7 +4,7 @@ plugins {
 
 // Kharcha: SMS based expense tracker. No external libraries.
 // The app version. Change this for each release; see RELEASE_NOTES.md.
-def kharchaVersion = "1.1.0"
+def kharchaVersion = "1.2.0"
 android {
     namespace 'com.kharcha.app'
     compileSdk 34

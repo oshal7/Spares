@@ -4,7 +4,7 @@ name: Kharcha device test
 # Results (report + screenshots + DB copies) are pushed to the kharcha-test-results branch.
 on:
   push:
-    branches: [ kharcha-device-test, kharcha-1.1 ]
+    branches: [ kharcha-device-test, kharcha-1.1, kharcha-1.2 ]
   workflow_dispatch:
 
 permissions:
@@ -69,7 +69,7 @@ jobs:
           profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: python3 .github/device-test/upgrade_test.py kharcha-old.apk kharcha/build/outputs/apk/debug/kharcha-debug.apk results
+          script: python3 .github/device-test/home_privacy_test.py kharcha-old.apk kharcha/build/outputs/apk/debug/kharcha-debug.apk results
 
       - name: Publish results
         if: always()

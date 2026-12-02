@@ -81,20 +81,20 @@ final class FlowPage extends Page {
 
     private void bind(Data d) {
         Totals t = d.totals;
-        in.setText(Money.fmt(t.moneyIn));
-        out.setText(Money.fmt(t.moneyOut));
+        in.setText(Privacy.money(a, t.moneyIn));
+        out.setText(Privacy.money(a, t.moneyOut));
         double diff = t.moneyIn - t.moneyOut;
         String netText = diff >= 0
-            ? "You kept " + Money.fmt(diff) + " more than went out"
-            : Money.fmt(-diff) + " more went out than came in";
-        if (t.excludedIn > 0.005) netText += "\n" + Money.fmt(t.excludedIn) + " received but not counted as income";
+            ? "You kept " + Privacy.money(a, diff) + " more than went out"
+            : Privacy.money(a, -diff) + " more went out than came in";
+        if (t.excludedIn > 0.005) netText += "\n" + Privacy.money(a, t.excludedIn) + " received but not counted as income";
         net.setText(netText);
-        mine.setText(Money.fmt(t.mySpend));
-        others.setText(Money.fmt(t.paidForOthers));
-        lent.setText(Money.fmt(t.lent));
-        excl.setText(Money.fmt(t.excludedOut));
-        owed.setText(Money.fmt(d.dueTotals[0]));
-        iowe.setText(Money.fmt(d.dueTotals[1]));
+        mine.setText(Privacy.money(a, t.mySpend));
+        others.setText(Privacy.money(a, t.paidForOthers));
+        lent.setText(Privacy.money(a, t.lent));
+        excl.setText(Privacy.money(a, t.excludedOut));
+        owed.setText(Privacy.money(a, d.dueTotals[0]));
+        iowe.setText(Privacy.money(a, d.dueTotals[1]));
 
         dues.removeAllViews();
         if (d.dues.isEmpty()) {
@@ -109,11 +109,11 @@ final class FlowPage extends Page {
                 : (theyOwe ? "owes you" : "you owe") + " · " + Dates.shortWhen(due.createdTs);
             ((TextView) row.findViewById(R.id.du_note)).setText(note);
             TextView amt = row.findViewById(R.id.du_amount);
-            amt.setText(Money.fmt(due.amount));
+            amt.setText(Privacy.money(a, due.amount));
             amt.setTextColor(a.getColor(theyOwe ? R.color.accent : R.color.warn));
             row.findViewById(R.id.du_settle).setOnClickListener(x ->
                 Ui.confirm(a, "Mark as settled?", due.person + (theyOwe ? " paid you back " : ", you paid back ")
-                    + Money.fmt(due.amount) + ".", "Settled", () ->
+                    + Privacy.money(a, due.amount) + ".", "Settled", () ->
                     Ui.async(a, () -> {
                         Repo.get(a).settleDue(due.id);
                         return true;

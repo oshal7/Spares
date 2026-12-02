@@ -10,6 +10,7 @@
         android:required="false" />
 
     <application
+        android:name=".KharchaApp"
         android:allowBackup="true"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
@@ -32,6 +33,10 @@
             android:name=".ui.EditTxnActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ui.AllSpendsActivity"
+            android:exported="false" />
 
         <activity
             android:name=".ui.GroupActivity"

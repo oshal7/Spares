@@ -226,6 +226,11 @@ public final class Repo {
             new String[]{String.valueOf(from), String.valueOf(to)});
     }
 
+    /** Latest spends, newest first. */
+    public List<Txn> recentSpends(int limit) {
+        return query("SELECT " + TXN_COLS + " FROM txns WHERE direction = 0 ORDER BY ts DESC LIMIT " + limit, new String[0]);
+    }
+
     /** All spends in a time window (for group rules). */
     public List<Txn> spendsBetween(long from, long to) {
         return query("SELECT " + TXN_COLS + " FROM txns WHERE direction = 0 AND ts >= ? AND ts <= ? ORDER BY ts DESC",

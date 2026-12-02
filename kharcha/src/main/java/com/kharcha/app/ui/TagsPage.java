@@ -71,7 +71,7 @@ final class TagsPage extends Page {
             ((TextView) row.findViewById(R.id.it_emoji)).setText("?");
             ((TextView) row.findViewById(R.id.it_name)).setText("Untagged");
             ((TextView) row.findViewById(R.id.it_meta)).setText(untagged.count + " spends · tap to tag them");
-            ((TextView) row.findViewById(R.id.it_amount)).setText(Money.fmt(untagged.sum));
+            ((TextView) row.findViewById(R.id.it_amount)).setText(Privacy.money(a, untagged.sum));
             row.setOnClickListener(x -> a.startActivity(QuickTagActivity.intent(a, 0, true)));
             list.addView(row);
         }
@@ -84,7 +84,7 @@ final class TagsPage extends Page {
             ((TextView) row.findViewById(R.id.it_meta)).setText(s == null ? "No spends this month"
                 : s.count + (s.count == 1 ? " spend" : " spends"));
             TextView amt = row.findViewById(R.id.it_amount);
-            amt.setText(s == null ? "" : Money.fmt(s.sum));
+            amt.setText(s == null ? "" : Privacy.money(a, s.sum));
             row.setOnClickListener(x -> showTagSpends(tag));
             row.setOnLongClickListener(x -> {
                 editTag(tag);
@@ -116,7 +116,7 @@ final class TagsPage extends Page {
             String[] lines = new String[items.size()];
             for (int i = 0; i < items.size(); i++) {
                 Txn t = items.get(i);
-                lines[i] = Money.fmt(t.myShare) + "  ·  " + t.merchant + "  ·  " + Dates.shortWhen(t.ts);
+                lines[i] = Privacy.money(a, t.myShare) + "  ·  " + t.merchant + "  ·  " + Dates.shortWhen(t.ts);
             }
             new AlertDialog.Builder(a)
                 .setTitle(tag.label() + " · " + Dates.monthLabel(from))

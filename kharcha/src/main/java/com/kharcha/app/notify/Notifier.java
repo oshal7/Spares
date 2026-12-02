@@ -93,6 +93,14 @@ public final class Notifier {
         }
         b.addAction(new Notification.Action.Builder(icon, "More…", open).build());
 
+        // On the lock screen show only "New spend", not the amount or shop
+        Notification publicVersion = new Notification.Builder(ctx, CHANNEL)
+            .setSmallIcon(R.drawable.ic_stat)
+            .setContentTitle("New spend")
+            .setContentText("Unlock to tag it")
+            .build();
+        b.setVisibility(Notification.VISIBILITY_PRIVATE).setPublicVersion(publicVersion);
+
         nm.notify(notificationId(t.id), b.build());
     }
 

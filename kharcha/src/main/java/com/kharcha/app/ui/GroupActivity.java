@@ -120,7 +120,7 @@ public class GroupActivity extends Activity {
         final Group g = s.group;
         title.setText(g.name);
         rules.setText(Views.rules(g, d.tags) + (g.isOngoing() ? "  ·  on now" : ""));
-        total.setText(Money.fmt(s.total()));
+        total.setText(Privacy.money(this, s.total()));
 
         // who paid what: me + each person from the add-ons
         Map<String, Double> byPerson = new LinkedHashMap<>();
@@ -131,18 +131,18 @@ public class GroupActivity extends Activity {
             byPerson.put(who, (v == null ? 0 : v) + a.amount);
         }
         List<String> who = new ArrayList<>();
-        for (Map.Entry<String, Double> e : byPerson.entrySet()) who.add(e.getKey() + " " + Money.fmt(e.getValue()));
-        split.setText(SpendsPage.join(who));
+        for (Map.Entry<String, Double> e : byPerson.entrySet()) who.add(e.getKey() + " " + Privacy.money(this, e.getValue()));
+        split.setText(Views.join(who));
 
         List<String> parts = new ArrayList<>();
         parts.add(s.count + (s.count == 1 ? " spend" : " spends"));
         if (g.useDates) {
             int days = Dates.daysBetween(g.startTs, g.endTs);
-            parts.add(days + (days == 1 ? " day" : " days") + " · " + Money.fmt(s.total() / days) + " a day");
+            parts.add(days + (days == 1 ? " day" : " days") + " · " + Privacy.money(this, s.total() / days) + " a day");
         }
-        if (s.paidForOthers > 0.005) parts.add(Money.fmt(s.paidForOthers) + " paid for others");
-        if (s.lent > 0.005) parts.add(Money.fmt(s.lent) + " lent");
-        sub.setText(SpendsPage.join(parts));
+        if (s.paidForOthers > 0.005) parts.add(Privacy.money(this, s.paidForOthers) + " paid for others");
+        if (s.lent > 0.005) parts.add(Privacy.money(this, s.lent) + " lent");
+        sub.setText(Views.join(parts));
 
         Views.bars(this, bars, d.stats, d.tags, 20);
 
@@ -154,7 +154,7 @@ public class GroupActivity extends Activity {
             ((TextView) row.findViewById(R.id.du_person)).setText(a.note == null || a.note.isEmpty() ? "Amount" : a.note);
             ((TextView) row.findViewById(R.id.du_note)).setText("Paid by " + (a.paidBy == null || a.paidBy.isEmpty() ? "others" : a.paidBy)
                 + " · " + Dates.shortWhen(a.ts));
-            ((TextView) row.findViewById(R.id.du_amount)).setText(Money.fmt(a.amount));
+            ((TextView) row.findViewById(R.id.du_amount)).setText(Privacy.money(this, a.amount));
             ((TextView) row.findViewById(R.id.du_amount)).setTextColor(getColor(R.color.text));
             TextView del = row.findViewById(R.id.du_settle);
             del.setText("Remove");
@@ -170,7 +170,7 @@ public class GroupActivity extends Activity {
         for (final Txn t : s.txns) {
             View row = Views.txnRow(this, list, t, d.tags);
             row.setOnLongClickListener(v -> {
-                Ui.confirm(this, "Take out of " + g.name + "?", t.merchant + " · " + Money.fmt(t.amount)
+                Ui.confirm(this, "Take out of " + g.name + "?", t.merchant + " · " + Privacy.money(this, t.amount)
                     + "\nThe spend itself stays in your list.", "Take out", () ->
                     Ui.async(this, () -> {
                         Repo.get(this).setMember(g.id, t.id, Models.MEMBER_OUT);

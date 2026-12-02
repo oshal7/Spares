@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/KTopBar">
+
+        <ImageView android:id="@+id/as_back" style="@style/KIcon" android:contentDescription="Back" android:src="@drawable/ic_arrow_back" />
+
+        <TextView style="@style/KTopTitle" android:text="All spends" />
+
+        <ImageView android:id="@+id/as_eye" style="@style/KIcon" android:contentDescription="Show or hide amounts" android:src="@drawable/ic_visibility" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+        <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView android:id="@+id/sp_prev" style="@style/KIcon" android:background="@drawable/bg_circle" android:contentDescription="Previous month" android:src="@drawable/ic_chevron_left" android:tint="@color/text" />
+
+                <TextView
+                    android:id="@+id/sp_month"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
+                    android:gravity="center"
+                    android:textColor="@color/text"
+                    android:textSize="16sp" />
+
+                <ImageView android:id="@+id/sp_next" style="@style/KIcon" android:background="@drawable/bg_circle" android:contentDescription="Next month" android:src="@drawable/ic_chevron_right" android:tint="@color/text" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="14dp">
+
+                <TextView style="@style/KLabel" android:text="You spent" />
+
+                <TextView android:id="@+id/sp_total" style="@style/KBig" />
+
+                <TextView android:id="@+id/sp_sub" style="@style/KSub" />
+
+                <TextView android:id="@+id/sp_sub2" style="@style/KSub" android:textColor="@color/text3" />
+            </LinearLayout>
+
+                                    <TextView
+                style="@style/KLabel"
+                android:layout_marginTop="24dp"
+                android:text="Where it went" />
+
+            <LinearLayout
+                android:id="@+id/sp_bars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    style="@style/KLabel"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:text="Spends" />
+
+                <TextView android:id="@+id/sp_add" style="@style/KLink" android:text="+ Cash spend" />
+            </LinearLayout>
+
+            <com.kharcha.app.ui.FlowLayout
+                android:id="@+id/sp_filters"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp" />
+
+            <LinearLayout
+                android:id="@+id/sp_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/sp_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="24dp"
+                android:textColor="@color/text3"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/sel_bar"
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:background="@color/surface2"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="6dp"
+        android:paddingRight="10dp"
+        android:visibility="gone">
+
+        <ImageView android:id="@+id/sel_close" style="@style/KIcon" android:contentDescription="Cancel selection" android:src="@drawable/ic_close" />
+
+        <TextView
+            android:id="@+id/sel_count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-medium"
+            android:textColor="@color/text"
+            android:textSize="16sp" />
+
+        <TextView android:id="@+id/sel_tag" style="@style/KBarBtn" android:drawableLeft="@drawable/ic_sell" android:text="Tag" />
+
+        <TextView android:id="@+id/sel_group" style="@style/KBarBtn" android:drawableLeft="@drawable/ic_groups" android:text="Group" />
+
+        <TextView android:id="@+id/sel_excl" style="@style/KBarBtn" android:text="Not spend" />
+    </LinearLayout>
+</LinearLayout>

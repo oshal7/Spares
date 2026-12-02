@@ -58,6 +58,11 @@ public final class Dates {
         return new SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(new Date(ts));
     }
 
+    /** "Mon, 1 Dec" */
+    public static String weekdayDay(long ts) {
+        return new SimpleDateFormat("EEE, d MMM", Locale.getDefault()).format(new Date(ts));
+    }
+
     /** "10:15 am" today, "Yesterday", otherwise "28 Nov" */
     public static String shortWhen(long ts) {
         long today = dayStart(System.currentTimeMillis());

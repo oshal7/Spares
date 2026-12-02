@@ -41,7 +41,7 @@ final class Views {
             icon = "\u2193";
             emoji.setTextColor(a.getColor(R.color.accent));
             s.append(t.kind == Models.KIND_NORMAL ? "Money in" : "Not income");
-            amount.setText("+" + Money.fmt(t.amount));
+            amount.setText("+" + Privacy.money(a, t.amount));
             color = t.kind == Models.KIND_NORMAL ? a.getColor(R.color.accent) : a.getColor(R.color.text3);
         } else {
             Tag tag = tags.get(t.tagId);
@@ -49,13 +49,13 @@ final class Views {
                 icon = "\uD83E\uDD1D";
                 s.append("Lent");
                 if (t.person != null && !t.person.isEmpty()) s.append(" to ").append(t.person);
-                amount.setText(Money.fmt(t.amount));
+                amount.setText(Privacy.money(a, t.amount));
                 color = a.getColor(R.color.text3);
                 extraText = "not your spend";
             } else if (t.kind == Models.KIND_EXCLUDED) {
                 icon = "\u21B7";
                 s.append("Not a spend");
-                amount.setText(Money.fmt(t.amount));
+                amount.setText(Privacy.money(a, t.amount));
                 color = a.getColor(R.color.text3);
                 extraText = "not counted";
             } else {
@@ -68,8 +68,8 @@ final class Views {
                     emoji.setTextColor(a.getColor(R.color.warn));
                     s.append("Untagged");
                 }
-                amount.setText(Money.fmt(t.myShare));
-                if (t.isSplit()) extraText = "your share of " + Money.fmt(t.amount);
+                amount.setText(Privacy.money(a, t.myShare));
+                if (t.isSplit()) extraText = "your share of " + Privacy.money(a, t.amount);
             }
         }
         emoji.setText(icon);
@@ -127,7 +127,7 @@ final class Views {
         else if (g.minAmt > 0) parts.add("over " + Money.fmt(g.minAmt));
         else if (g.maxAmt > 0) parts.add("up to " + Money.fmt(g.maxAmt));
         if (parts.isEmpty()) return "Spends added by hand";
-        return SpendsPage.join(parts);
+        return Views.join(parts);
     }
 
     static TextView chip(Context c, String text, boolean selected) {
@@ -163,7 +163,7 @@ final class Views {
             Tag tag = tags.get(st.tagId);
             String name = tag != null ? tag.label() : "❓ Untagged";
             ((TextView) row.findViewById(R.id.br_name)).setText(name + "  ·  " + st.count);
-            ((TextView) row.findViewById(R.id.br_amount)).setText(Money.fmt(st.sum));
+            ((TextView) row.findViewById(R.id.br_amount)).setText(Privacy.money(a, st.sum));
             float f = (float) Math.max(0.02, Math.min(1.0, st.sum / top));
             setWeight(row.findViewById(R.id.br_fill), f);
             setWeight(row.findViewById(R.id.br_rest), 1f - f);
@@ -173,11 +173,20 @@ final class Views {
             double rest = 0;
             for (int i = shown; i < stats.size(); i++) rest += stats.get(i).sum;
             TextView more = new TextView(a);
-            more.setText("+ " + (stats.size() - shown) + " more tags · " + Money.fmt(rest));
+            more.setText("+ " + (stats.size() - shown) + " more tags · " + Privacy.money(a, rest));
             more.setTextColor(a.getColor(R.color.text3));
             more.setTextSize(13);
             box.addView(more);
         }
+    }
+
+    static String join(List<String> parts) {
+        StringBuilder b = new StringBuilder();
+        for (int i = 0; i < parts.size(); i++) {
+            if (i > 0) b.append("  \u00b7  ");
+            b.append(parts.get(i));
+        }
+        return b.toString();
     }
 
     private static void setWeight(View v, float weight) {

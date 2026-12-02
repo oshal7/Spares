@@ -77,7 +77,7 @@ final class GroupsPage extends Page {
             final Group g = active.group;
             activeCard.setVisibility(View.VISIBLE);
             activeName.setText(g.name);
-            activeTotal.setText(Money.fmt(active.total()));
+            activeTotal.setText(Privacy.money(a, active.total()));
             activeSub.setText(Dates.range(g.startTs, 0) + "  ·  " + active.count + " spends");
             activeCard.findViewById(R.id.gr_open).setOnClickListener(x -> GroupActivity.open(a, g.id));
             activeCard.findViewById(R.id.gr_end).setOnClickListener(x ->
@@ -96,10 +96,10 @@ final class GroupsPage extends Page {
             final Group g = s.group;
             View row = inf.inflate(R.layout.item_group, list, false);
             ((TextView) row.findViewById(R.id.gp_name)).setText((g.isOngoing() ? "● " : "") + g.name);
-            ((TextView) row.findViewById(R.id.gp_total)).setText(Money.fmt(s.total()));
+            ((TextView) row.findViewById(R.id.gp_total)).setText(Privacy.money(a, s.total()));
             ((TextView) row.findViewById(R.id.gp_rules)).setText(Views.rules(g, d.tags));
             String sub = s.count + (s.count == 1 ? " spend" : " spends");
-            if (s.others > 0.005) sub += "  ·  " + Money.fmt(s.others) + " paid by others";
+            if (s.others > 0.005) sub += "  ·  " + Privacy.money(a, s.others) + " paid by others";
             ((TextView) row.findViewById(R.id.gp_sub)).setText(sub);
             row.setOnClickListener(x -> GroupActivity.open(a, g.id));
             list.addView(row);

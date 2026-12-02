@@ -1,17 +1,13 @@
-## Kharcha 1.1.0
+## Kharcha 1.2.0
 
-**Groups (replaces Trips)**
-- A group collects spends by rules: dates, tags, shop name, amount range. Any mix; a spend joins when it matches all of them.
-- Add any spend to a group by hand ("Pick spends", or select several in Spends), and long-press to take one out.
-- "Add amount" for money someone else paid, e.g. your wife's spend on the trip. It counts in the group total, not in your own spends.
-- Your old trips became groups with the same spends in them.
+**A calmer Home**
+- Home now shows only this month's total, what still needs a tag, and your last 5 spends.
+- Tag right on Home: each untagged spend has its likely tags as buttons (the shop's usual tag first). One tap tags it and it disappears. Nothing to tag means the section isn't there at all.
+- The full list moved to "All spends ›": month by month, grouped by day with a total per day. Long-press to select several, as before.
 
-**Faster tagging**
-- The spend screen fits on one screen. Tapping a tag saves it straight away; no Save button.
-- Long-press a spend in the list to select several, then tag them, add them to a group, or mark them not a spend in one go.
-- Auto-tag: a new spend from a shop you've tagged before gets the same tag (marked "auto"). Tagging one spend also tags your other untagged spends from that shop.
+**Privacy**
+- Amounts are hidden (₹ •••) until you tap the eye, and hide again whenever you leave the app. You can turn this off under the gear icon.
+- The widget is private by default: it only says how many spends need a tag. Tap its eye to see shops and amounts, with tag buttons right on the home screen; it hides again after about a minute.
+- The new-spend notification shows only "New spend" on the lock screen.
 
-**Other**
-- Material Symbols icons throughout.
-- Version shown at the bottom of the Tags tab.
-- Your data carries over: this version upgrades the database in place.
+Your data carries over; nothing changes in the database.
