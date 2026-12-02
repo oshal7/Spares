@@ -87,6 +87,24 @@ def center(n):
     return (x1 + x2) // 2, (y1 + y2) // 2
 
 
+def chip(name):
+    """Taps a tag chip by its exact name (chips read like "<emoji> Fuel")."""
+    for _ in range(6):
+        for n in nodes():
+            t = (n.get("text") or "").strip().lower()
+            if t == name.lower() or t.endswith(" " + name.lower()):
+                if "edittext" in (n.get("class") or "").lower():
+                    continue
+                x, y = center(n)
+                sh("input tap %d %d" % (x, y))
+                time.sleep(1.5)
+                return True
+        sh("input swipe 540 1700 540 1000 400")
+        time.sleep(1)
+    log("  ! chip not found: " + name)
+    return False
+
+
 def find(text=None, rid=None, exact=False):
     for n in nodes():
         if rid and n.get("resource-id") == PKG + ":id/" + rid:
@@ -137,11 +155,17 @@ def scroll_top():
     time.sleep(0.8)
 
 
+def hide_keyboard():
+    """Closes the on-screen keyboard only if it is showing (Back/Esc would otherwise close a dialog)."""
+    if "mInputShown=true" in sh("dumpsys input_method"):
+        sh("input keyevent 4")
+        time.sleep(0.8)
+
+
 def type_text(s):
     sh("input text '%s'" % s.replace(" ", "%s"))
     time.sleep(0.8)
-    sh("input keyevent 111")
-    time.sleep(0.8)
+    hide_keyboard()
 
 
 def back():
@@ -271,7 +295,7 @@ if tap("Swiggy"):
     time.sleep(1)
     shot("edit_screen_one_page")
     check(find(rid="et_save") is None or not find(rid="et_save").get("bounds"), "No Save button on an existing spend")
-    tap("Shopping", scroll=False)
+    chip("Shopping")
     time.sleep(2)
     shot("edit_tag_saved")
     back()
@@ -284,7 +308,7 @@ sms("5550007", "Rs.40.00 spent on HDFC Bank Card x1234 at CHAI POINT on 2026-12-
 launch()
 scroll_top()
 if tap("Chai Point"):
-    tap("Tea & Snacks", scroll=False)
+    chip("Tea & Snacks")
     time.sleep(2)
     shot("edit_learned_shop")
     back()
@@ -303,7 +327,7 @@ if long_press("Indianoil"):
     check(find("2 selected") is not None, "Selection bar shows 2 selected")
     if tap(rid="sel_tag", scroll=False):
         time.sleep(1.5)
-        tap("Fuel", scroll=True)
+        chip("Fuel")
         time.sleep(2)
 con = db("bulk")
 fuel = tag_id(con, "Fuel")
@@ -316,7 +340,7 @@ if tap(rid="gr_new", scroll=False):
     if tap(rid="ge_name", scroll=False):
         type_text("Fuel tracker")
     tap(rid="ge_use_dates", scroll=False)
-    tap("Fuel", scroll=True)
+    chip("Fuel")
     time.sleep(2)
     shot("group_rules_editor")
     prev = find(rid="ge_preview")
