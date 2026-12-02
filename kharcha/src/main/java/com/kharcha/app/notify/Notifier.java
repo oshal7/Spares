@@ -25,7 +25,9 @@ import java.util.List;
 /** "₹25 at Tea Stall — tag it" notification with one-tap tag buttons. */
 public final class Notifier {
 
-    private static final String CHANNEL = "spends";
+    // High importance so it pops up with the tag buttons visible, even when other notifications are above it.
+    private static final String CHANNEL = "spend_alerts";
+    private static final String OLD_CHANNEL = "spends";
 
     private Notifier() {}
 
@@ -39,8 +41,9 @@ public final class Notifier {
     }
 
     private static void ensureChannel(NotificationManager nm) {
+        if (nm.getNotificationChannel(OLD_CHANNEL) != null) nm.deleteNotificationChannel(OLD_CHANNEL);
         if (nm.getNotificationChannel(CHANNEL) == null) {
-            NotificationChannel ch = new NotificationChannel(CHANNEL, "New spends", NotificationManager.IMPORTANCE_DEFAULT);
+            NotificationChannel ch = new NotificationChannel(CHANNEL, "New spends", NotificationManager.IMPORTANCE_HIGH);
             ch.setDescription("Tag a spend right after you pay");
             ch.setShowBadge(true);
             nm.createNotificationChannel(ch);
