@@ -252,6 +252,11 @@ check("Indianoil" in notif or "340" in notif, "Quick-tag notification posted")
 
 sh("cmd statusbar expand-notifications")
 time.sleep(3)
+n = find("Indianoil")
+if n is not None and find("Tea & Snacks") is None:
+    x, y = center(n)
+    sh("input swipe %d %d %d %d 300" % (x, y, x, y + 400))  # pull down on it to expand
+    time.sleep(2)
 shot("notification_with_tag_buttons")
 tapped = tap("Tea & Snacks", scroll=False)
 if not tapped:
