@@ -1,0 +1,77 @@
+name: Kharcha device test
+
+# Runs the app on a real Android 14 emulator: install, SMS capture, UI flows, database checks.
+# Results (report + screenshots + DB copies) are pushed to the kharcha-test-results branch.
+on:
+  push:
+    branches: [ kharcha-device-test ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  device-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Kharcha APK
+        run: chmod +x ./gradlew && ./gradlew :kharcha:assembleDebug
+
+      - name: Inspect APK
+        run: |
+          mkdir -p results
+          BT=$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)
+          APK=kharcha/build/outputs/apk/debug/kharcha-debug.apk
+          {
+            echo "# APK inspection"
+            echo
+            echo "Size: $(stat -c %s $APK) bytes"
+            echo
+            echo '```'
+            $ANDROID_HOME/build-tools/$BT/aapt2 dump badging $APK 2>&1 | head -40
+            echo
+            $ANDROID_HOME/build-tools/$BT/apksigner verify --verbose --print-certs $APK 2>&1 | head -20
+            echo
+            unzip -l $APK
+            echo '```'
+          } > results/apk.md
+          cat results/apk.md
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Run on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: python3 .github/device-test/run.py kharcha/build/outputs/apk/debug/kharcha-debug.apk results
+
+      - name: Publish results
+        if: always()
+        run: |
+          cp kharcha/build/outputs/apk/debug/kharcha-debug.apk results/ 2>/dev/null || true
+          cd results
+          git init -q
+          git config user.name "kharcha-test-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -q -b kharcha-test-results
+          git add -A
+          git commit -qm "Device test results, run ${{ github.run_number }}"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" kharcha-test-results
