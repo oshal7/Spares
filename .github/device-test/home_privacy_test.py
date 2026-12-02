@@ -69,7 +69,7 @@ def sms(sender, text, wait=3):
     time.sleep(wait)
 
 
-def nodes():
+def _dump():
     for _ in range(4):
         sh("uiautomator dump /sdcard/ui.xml")
         x = adb("exec-out", "cat", "/sdcard/ui.xml")
@@ -81,6 +81,24 @@ def nodes():
                 pass
         time.sleep(1.5)
     return []
+
+
+def nodes():
+    """Screen nodes; first clears a slow emulator's "X isn't responding" popup (not our app)."""
+    for _ in range(3):
+        ns = _dump()
+        anr = [n for n in ns if "isn't responding" in (n.get("text") or "")]
+        if not anr:
+            return ns
+        wait = [n for n in ns if (n.get("text") or "") == "Wait"]
+        print("  (dismissed system popup: " + anr[0].get("text") + ")")
+        if wait:
+            x1, y1, x2, y2 = map(int, re.findall(r"\d+", wait[0].get("bounds")))
+            sh("input tap %d %d" % ((x1 + x2) // 2, (y1 + y2) // 2))
+        else:
+            sh("input keyevent KEYCODE_BACK")
+        time.sleep(2)
+    return _dump()
 
 
 def center(n):
