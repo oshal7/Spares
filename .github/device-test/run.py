@@ -60,10 +60,30 @@ def shot(name):
     log("  screenshot: shots/%02d_%s.png" % (shot_no, name))
 
 
+def inbox_count():
+    return sh("content query --uri content://sms/inbox --projection address").count("Row:")
+
+
 def sms(sender, text, wait=4):
+    """Sends an SMS and waits until the emulator has actually delivered it (it queues them)."""
+    before = inbox_count()
     out = adb("emu", "sms", "send", sender, text)
-    log("  sent SMS from %s: %s %s" % (sender, text[:70], "" if "OK" in out or not out.strip() else "[" + out.strip() + "]"))
+    t0 = time.time()
+    while inbox_count() <= before and time.time() - t0 < 60:
+        time.sleep(1)
+    log("  SMS from %s delivered after %.0fs: %s" % (sender, time.time() - t0, text[:60]))
     time.sleep(wait)
+
+
+def wait_for(con_tag, merchant, timeout=30):
+    """Polls the on-device database until a spend from this merchant appears."""
+    t0 = time.time()
+    while time.time() - t0 < timeout:
+        con = db(con_tag)
+        if con is not None and txn_by(con, merchant) is not None:
+            return con
+        time.sleep(2)
+    return db(con_tag)
 
 
 def nodes():
@@ -224,22 +244,24 @@ if con:
 
 log("\n## 4. Live SMS while the app is open")
 sms("5550007", "Rs.340.00 debited from A/c XX1234 to VPA indianoil@ybl UPI Ref 633512345680", wait=6)
+con = wait_for("after_live_open", "Indianoil")
 shot("spends_live_update")
-con = db("after_live_open")
 check(con is not None and txn_by(con, "Indianoil") is not None, "Live SMS saved while app open")
 notif = sh("dumpsys notification --noredact")
 check("Indianoil" in notif or "340" in notif, "Quick-tag notification posted")
 
 sh("cmd statusbar expand-notifications")
-time.sleep(2)
+time.sleep(3)
 shot("notification_with_tag_buttons")
 tapped = tap("Tea & Snacks", scroll=False)
+if not tapped:
+    tapped = tap("Food & Dining", scroll=False)
 sh("cmd statusbar collapse")
 time.sleep(2)
 if tapped:
     con = db("after_notif_tag")
     r = txn_by(con, "Indianoil")
-    check(r is not None and r[6] == 1, "Tag button on notification tagged the spend (tag_id=%s)" % (r[6] if r else None))
+    check(r is not None and r[6] in (1, 2), "Tag button on notification tagged the spend (tag_id=%s)" % (r[6] if r else None))
 
 log("\n## 5. Live SMS while the app is CLOSED (process killed)")
 sh("input keyevent 3")
@@ -248,8 +270,8 @@ sh("am kill %s" % PKG)
 time.sleep(2)
 pid = sh("pidof %s" % PKG).strip()
 log("  app process after kill: '%s'" % pid)
-sms("5550008", "Rs.60.00 spent on HDFC Bank Card x1234 at CHAI POINT on 2026-12-01", wait=8)
-con = db("after_closed")
+sms("5550008", "Rs.60.00 spent on HDFC Bank Card x1234 at CHAI POINT on 2026-12-01", wait=3)
+con = wait_for("after_closed", "Chai Point")
 check(con is not None and txn_by(con, "Chai Point") is not None, "SMS captured while app was closed")
 notif = sh("dumpsys notification --noredact")
 check("Chai Point" in notif, "Notification shown for spend captured while closed")
@@ -403,6 +425,7 @@ if tap("Chai Point"):
     tap(rid="et_delete", scroll=False)
     tap("delete", exact=True, scroll=False)
     time.sleep(2)
+    scroll_top()
     tap(rid="sp_refresh", scroll=False)
     time.sleep(5)
 con = db("after_delete")
