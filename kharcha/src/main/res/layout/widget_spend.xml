@@ -84,46 +84,14 @@
             android:layout_marginTop="6dp"
             android:orientation="horizontal">
 
-            <TextView android:id="@+id/w_row1_t1" style="@style/KWidgetChip" />
+            <TextView android:id="@+id/w_row1_t1" style="@style/KWidgetChip" android:layout_width="0dp" android:layout_weight="1" />
 
-            <TextView android:id="@+id/w_row1_t2" style="@style/KWidgetChip" android:layout_marginLeft="6dp" />
+            <TextView android:id="@+id/w_row1_t2" style="@style/KWidgetChip" android:layout_width="0dp" android:layout_marginLeft="6dp" android:layout_weight="1" />
 
             <TextView android:id="@+id/w_row1_more" style="@style/KWidgetChip" android:layout_marginLeft="6dp" android:text="More" />
         </LinearLayout>
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/w_row2"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:background="@drawable/bg_widget_row"
-        android:orientation="vertical"
-        android:padding="10dp"
-        android:visibility="gone">
-
-        <TextView
-            android:id="@+id/w_row2_text"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:textColor="@color/text"
-            android:textSize="13sp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:orientation="horizontal">
-
-            <TextView android:id="@+id/w_row2_t1" style="@style/KWidgetChip" />
-
-            <TextView android:id="@+id/w_row2_t2" style="@style/KWidgetChip" android:layout_marginLeft="6dp" />
-
-            <TextView android:id="@+id/w_row2_more" style="@style/KWidgetChip" android:layout_marginLeft="6dp" android:text="More" />
-        </LinearLayout>
-    </LinearLayout>
 
     <TextView
         android:id="@+id/w_tag_now"

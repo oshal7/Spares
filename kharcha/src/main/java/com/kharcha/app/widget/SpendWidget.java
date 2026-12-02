@@ -27,7 +27,7 @@ import java.util.List;
 
 /**
  * Home screen widget. Private by default: only "N spends to tag" and a Tag button.
- * The eye shows the latest untagged spends with tag buttons for about a minute, then hides them again.
+ * The eye shows the latest untagged spend with tag buttons for about a minute, then hides them again.
  */
 public class SpendWidget extends AppWidgetProvider {
 
@@ -35,10 +35,11 @@ public class SpendWidget extends AppWidgetProvider {
     private static final String ACTION_EXPIRE = "com.kharcha.app.widget.EXPIRE";
     private static final long REVEAL_MS = 60_000;
 
-    private static final int[] ROWS = {R.id.w_row1, R.id.w_row2};
-    private static final int[] ROW_TEXT = {R.id.w_row1_text, R.id.w_row2_text};
-    private static final int[][] ROW_TAGS = {{R.id.w_row1_t1, R.id.w_row1_t2}, {R.id.w_row2_t1, R.id.w_row2_t2}};
-    private static final int[] ROW_MORE = {R.id.w_row1_more, R.id.w_row2_more};
+    // One spend at a time fits the widget's default size; "Tag all" covers the rest
+    private static final int[] ROWS = {R.id.w_row1};
+    private static final int[] ROW_TEXT = {R.id.w_row1_text};
+    private static final int[][] ROW_TAGS = {{R.id.w_row1_t1, R.id.w_row1_t2}};
+    private static final int[] ROW_MORE = {R.id.w_row1_more};
 
     @Override
     public void onUpdate(Context context, AppWidgetManager manager, int[] ids) {

@@ -7,7 +7,7 @@
 
 **Privacy**
 - Amounts are hidden (₹ •••) until you tap the eye, and hide again whenever you leave the app. You can turn this off under the gear icon.
-- The widget is private by default: it only says how many spends need a tag. Tap its eye to see shops and amounts, with tag buttons right on the home screen; it hides again after about a minute.
+- The widget is private by default: it only says how many spends need a tag. Tap its eye to see shops and amounts, with tag buttons right on the home screen (one spend at a time, "Tag all" for the rest); it hides again shortly after.
 - The new-spend notification shows only "New spend" on the lock screen.
 
 Your data carries over; nothing changes in the database.
