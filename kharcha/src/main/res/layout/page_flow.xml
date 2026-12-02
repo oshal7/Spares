@@ -22,7 +22,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <TextView android:id="@+id/fl_prev" style="@style/KIconBtn" android:text="&#8249;" />
+            <ImageView android:id="@+id/fl_prev" style="@style/KIcon" android:background="@drawable/bg_circle" android:contentDescription="Previous month" android:src="@drawable/ic_chevron_left" android:tint="@color/text" />
 
             <TextView
                 android:id="@+id/fl_month"
@@ -34,7 +34,7 @@
                 android:textColor="@color/text"
                 android:textSize="16sp" />
 
-            <TextView android:id="@+id/fl_next" style="@style/KIconBtn" android:text="&#8250;" />
+            <ImageView android:id="@+id/fl_next" style="@style/KIcon" android:background="@drawable/bg_circle" android:contentDescription="Next month" android:src="@drawable/ic_chevron_right" android:tint="@color/text" />
         </LinearLayout>
 
         <LinearLayout style="@style/KCard" android:layout_marginTop="14dp">

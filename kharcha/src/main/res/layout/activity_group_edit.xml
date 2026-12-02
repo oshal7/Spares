@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/KTopBar">
+
+        <ImageView android:id="@+id/ge_back" style="@style/KIcon" android:contentDescription="Back" android:src="@drawable/ic_arrow_back" />
+
+        <TextView android:id="@+id/ge_title" style="@style/KTopTitle" />
+
+        <TextView android:id="@+id/ge_save" style="@style/KLink" android:layout_marginRight="8dp" android:text="Save" android:textSize="16sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+            <EditText
+                android:id="@+id/ge_name"
+                style="@style/KInput"
+                android:hint="Name, e.g. Gokarna or Office chai"
+                android:inputType="textCapWords"
+                android:maxLines="1" />
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="14dp" android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/KCardTitle" android:text="Dates" />
+
+                        <TextView style="@style/KHint" android:text="Spends between these dates" />
+                    </LinearLayout>
+
+                    <Switch android:id="@+id/ge_use_dates" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/ge_dates_box"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:orientation="horizontal">
+
+                        <TextView android:id="@+id/ge_from" style="@style/KInput" android:layout_width="0dp" android:layout_weight="1" />
+
+                        <TextView android:id="@+id/ge_to" style="@style/KInput" android:layout_width="0dp" android:layout_marginLeft="8dp" android:layout_weight="1" />
+                    </LinearLayout>
+
+                    <CheckBox
+                        android:id="@+id/ge_ongoing"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Still going on (no end date yet)"
+                        android:textColor="@color/text2" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="12dp" android:padding="16dp">
+
+                <TextView style="@style/KCardTitle" android:text="Only these tags" />
+
+                <TextView style="@style/KHint" android:text="Leave all off for any tag" />
+
+                <com.kharcha.app.ui.FlowLayout
+                    android:id="@+id/ge_tags"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="12dp" android:padding="16dp">
+
+                <TextView style="@style/KCardTitle" android:text="Shop or payee contains" />
+
+                <EditText
+                    android:id="@+id/ge_shop"
+                    style="@style/KInput"
+                    android:hint="e.g. swiggy, zomato (comma = any)"
+                    android:inputType="text"
+                    android:maxLines="1" />
+            </LinearLayout>
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="12dp" android:padding="16dp">
+
+                <TextView style="@style/KCardTitle" android:text="Amount between" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal">
+
+                    <EditText android:id="@+id/ge_min" style="@style/KInput" android:layout_width="0dp" android:layout_weight="1" android:hint="Min &#8377;" android:inputType="numberDecimal" />
+
+                    <EditText android:id="@+id/ge_max" style="@style/KInput" android:layout_width="0dp" android:layout_marginLeft="8dp" android:layout_weight="1" android:hint="Max &#8377;" android:inputType="numberDecimal" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/ge_preview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:fontFamily="sans-serif-medium"
+                android:textColor="@color/accent"
+                android:textSize="15sp" />
+
+            <TextView
+                style="@style/KHint"
+                android:layout_marginTop="6dp"
+                android:text="A spend joins when it matches every rule you set. Inside the group you can still add or remove any spend by hand." />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -8,24 +8,34 @@ import android.widget.TextView;
 
 import com.kharcha.app.R;
 import com.kharcha.app.data.Models;
+import com.kharcha.app.data.Models.Group;
+import com.kharcha.app.data.Models.GroupSummary;
 import com.kharcha.app.data.Models.Tag;
 import com.kharcha.app.data.Models.TagStat;
 import com.kharcha.app.data.Models.Totals;
-import com.kharcha.app.data.Models.Trip;
 import com.kharcha.app.data.Models.Txn;
 import com.kharcha.app.data.Repo;
+import com.kharcha.app.widget.SpendWidget;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
-/** Section 1: what I spent this month. */
+/** Section 1: what I spent this month. Long-press a spend to select several. */
 final class SpendsPage extends Page {
 
-    private TextView sync, month, total, sub, sub2, perm, trip, untagged, empty;
+    private TextView sync, month, total, sub, sub2, perm, groupBanner, untagged, empty;
     private LinearLayout bars, list;
     private FlowLayout filters;
     private int filter = Repo.FILTER_ALL;
+
+    private final Set<Long> selected = new LinkedHashSet<>();
+    private final Map<Long, View> rows = new HashMap<>();
+    private View selBar;
+    private TextView selCount;
 
     SpendsPage(MainActivity a) {
         super(a);
@@ -37,9 +47,7 @@ final class SpendsPage extends Page {
         List<TagStat> stats;
         List<Txn> list;
         Map<Long, Tag> tags;
-        Map<Long, Trip> trips;
-        Trip active;
-        Totals activeTotals;
+        GroupSummary ongoing;
         int untagged;
     }
 
@@ -52,7 +60,7 @@ final class SpendsPage extends Page {
         sub = v.findViewById(R.id.sp_sub);
         sub2 = v.findViewById(R.id.sp_sub2);
         perm = v.findViewById(R.id.sp_perm);
-        trip = v.findViewById(R.id.sp_trip);
+        groupBanner = v.findViewById(R.id.sp_trip);
         untagged = v.findViewById(R.id.sp_untagged);
         empty = v.findViewById(R.id.sp_empty);
         bars = v.findViewById(R.id.sp_bars);
@@ -66,6 +74,13 @@ final class SpendsPage extends Page {
         perm.setText("⚠ SMS access is off, so spends can't be read automatically. Tap to allow.");
         perm.setOnClickListener(x -> a.askSmsPermission());
         untagged.setOnClickListener(x -> a.startActivity(QuickTagActivity.intent(a, 0, true)));
+
+        selBar = a.findViewById(R.id.sel_bar);
+        selCount = a.findViewById(R.id.sel_count);
+        a.findViewById(R.id.sel_close).setOnClickListener(x -> clearSelection());
+        a.findViewById(R.id.sel_tag).setOnClickListener(x -> bulkTag());
+        a.findViewById(R.id.sel_group).setOnClickListener(x -> bulkGroup());
+        a.findViewById(R.id.sel_excl).setOnClickListener(x -> bulkExclude());
         return v;
     }
 
@@ -78,6 +93,7 @@ final class SpendsPage extends Page {
             TextView c = Views.chip(a, names[i], filter == value);
             c.setOnClickListener(x -> {
                 filter = value;
+                clearSelection();
                 refresh();
             });
             filters.addView(c);
@@ -104,9 +120,12 @@ final class SpendsPage extends Page {
             d.stats = r.tagBreakdown(from, to);
             d.list = r.spends(from, to, f);
             d.tags = r.tagMap();
-            d.trips = r.tripMap();
-            d.active = r.activeTrip();
-            if (d.active != null) d.activeTotals = r.tripTotals(d.active.id);
+            for (Group g : r.groups()) {
+                if (g.isOngoing()) {
+                    d.ongoing = r.summary(g);
+                    break;
+                }
+            }
             d.untagged = r.untaggedCount();
             return d;
         }, this::bind);
@@ -128,14 +147,14 @@ final class SpendsPage extends Page {
             sub2.setText(join(parts));
         }
 
-        if (d.active != null) {
-            trip.setVisibility(View.VISIBLE);
-            trip.setText("🧳  " + d.active.name + " is on  ·  " + Money.fmt(d.activeTotals.mySpend)
+        if (d.ongoing != null) {
+            groupBanner.setVisibility(View.VISIBLE);
+            groupBanner.setText("🧳  " + d.ongoing.group.name + " is on  ·  " + Money.fmt(d.ongoing.total())
                 + " so far  ›");
-            final long id = d.active.id;
-            trip.setOnClickListener(x -> TripDetailActivity.open(a, id));
+            final long id = d.ongoing.group.id;
+            groupBanner.setOnClickListener(x -> GroupActivity.open(a, id));
         } else {
-            trip.setVisibility(View.GONE);
+            groupBanner.setVisibility(View.GONE);
         }
 
         if (d.untagged > 0) {
@@ -149,7 +168,25 @@ final class SpendsPage extends Page {
         Views.bars(a, bars, d.stats, d.tags, 6);
 
         list.removeAllViews();
-        for (Txn x : d.list) list.addView(Views.txnRow(a, list, x, d.tags, d.trips, true));
+        rows.clear();
+        for (final Txn x : d.list) {
+            View row = Views.txnRow(a, list, x, d.tags);
+            row.setOnClickListener(v -> {
+                if (!selected.isEmpty()) toggle(x.id);
+                else EditTxnActivity.open(a, x.id);
+            });
+            row.setOnLongClickListener(v -> {
+                toggle(x.id);
+                return true;
+            });
+            if (selected.contains(x.id)) Views.markSelected(a, row, true);
+            rows.put(x.id, row);
+            list.addView(row);
+        }
+        // drop selections that are no longer on screen
+        selected.retainAll(rows.keySet());
+        updateSelBar();
+
         if (d.list.isEmpty()) {
             empty.setVisibility(View.VISIBLE);
             empty.setText(filter == Repo.FILTER_UNTAGGED ? "Everything this month is tagged ✓"
@@ -157,6 +194,75 @@ final class SpendsPage extends Page {
         } else {
             empty.setVisibility(View.GONE);
         }
+    }
+
+    // ───────────── selecting several spends ─────────────
+
+    private void toggle(long id) {
+        if (!selected.remove(id)) selected.add(id);
+        View row = rows.get(id);
+        if (row != null) Views.markSelected(a, row, selected.contains(id));
+        updateSelBar();
+    }
+
+    private void updateSelBar() {
+        if (selBar == null) return;
+        selBar.setVisibility(selected.isEmpty() ? View.GONE : View.VISIBLE);
+        selCount.setText(selected.size() + " selected");
+    }
+
+    boolean isSelecting() {
+        return !selected.isEmpty();
+    }
+
+    void clearSelection() {
+        for (Long id : selected) {
+            View row = rows.get(id);
+            if (row != null) Views.markSelected(a, row, false);
+        }
+        selected.clear();
+        updateSelBar();
+    }
+
+    private void bulkTag() {
+        final List<Long> ids = new ArrayList<>(selected);
+        Pickers.tag(a, "Tag " + ids.size() + " spends as", tagId ->
+            Ui.async(a, () -> {
+                Repo r = Repo.get(a);
+                r.setTagMany(ids, tagId);
+                SpendWidget.refreshAll(a);
+                return ids.size();
+            }, n -> {
+                Ui.toast(a, "Tagged " + n + " spends");
+                clearSelection();
+                refresh();
+            }));
+    }
+
+    private void bulkGroup() {
+        final List<Long> ids = new ArrayList<>(selected);
+        Pickers.group(a, "Add " + ids.size() + " spends to", groupId ->
+            Ui.async(a, () -> {
+                Repo.get(a).setMembers(groupId, ids, Models.MEMBER_IN);
+                return Repo.get(a).group(groupId);
+            }, g -> {
+                Ui.toast(a, "Added " + ids.size() + " spends to " + (g == null ? "the group" : g.name));
+                clearSelection();
+                refresh();
+            }));
+    }
+
+    private void bulkExclude() {
+        final List<Long> ids = new ArrayList<>(selected);
+        Ui.confirm(a, "Mark " + ids.size() + " as not a spend?", "They stay in the list but aren't counted in your spends.",
+            "Not a spend", () -> Ui.async(a, () -> {
+                Repo.get(a).setKindMany(ids, Models.KIND_EXCLUDED);
+                SpendWidget.refreshAll(a);
+                return true;
+            }, ok -> {
+                clearSelection();
+                refresh();
+            }));
     }
 
     static String join(List<String> parts) {

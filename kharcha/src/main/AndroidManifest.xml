@@ -34,8 +34,13 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name=".ui.TripDetailActivity"
+            android:name=".ui.GroupActivity"
             android:exported="false" />
+
+        <activity
+            android:name=".ui.GroupEditActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.QuickTagActivity"

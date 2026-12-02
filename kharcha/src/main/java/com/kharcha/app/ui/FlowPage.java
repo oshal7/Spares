@@ -14,7 +14,6 @@ import com.kharcha.app.data.Models;
 import com.kharcha.app.data.Models.Due;
 import com.kharcha.app.data.Models.Tag;
 import com.kharcha.app.data.Models.Totals;
-import com.kharcha.app.data.Models.Trip;
 import com.kharcha.app.data.Models.Txn;
 import com.kharcha.app.data.Repo;
 
@@ -37,7 +36,6 @@ final class FlowPage extends Page {
         List<Due> dues;
         List<Txn> incomes;
         Map<Long, Tag> tags;
-        Map<Long, Trip> trips;
     }
 
     @Override
@@ -77,7 +75,6 @@ final class FlowPage extends Page {
             d.dues = r.openDues();
             d.incomes = r.incomes(from, to);
             d.tags = r.tagMap();
-            d.trips = r.tripMap();
             return d;
         }, this::bind);
     }
@@ -133,7 +130,7 @@ final class FlowPage extends Page {
         }
 
         income.removeAllViews();
-        for (Txn x : d.incomes) income.addView(Views.txnRow(a, income, x, d.tags, d.trips, false));
+        for (Txn x : d.incomes) income.addView(Views.txnRow(a, income, x, d.tags));
         incomeEmpty.setVisibility(d.incomes.isEmpty() ? View.VISIBLE : View.GONE);
     }
 

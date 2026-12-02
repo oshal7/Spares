@@ -62,6 +62,15 @@ public final class Ui {
         });
     }
 
+    /** e.g. "v1.1.0 (build 12)" */
+    public static String version(Context ctx) {
+        try {
+            return "v" + ctx.getPackageManager().getPackageInfo(ctx.getPackageName(), 0).versionName;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
     public static int dp(Context ctx, float v) {
         return Math.round(v * ctx.getResources().getDisplayMetrics().density);
     }

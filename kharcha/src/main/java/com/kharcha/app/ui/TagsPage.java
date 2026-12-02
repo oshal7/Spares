@@ -92,6 +92,11 @@ final class TagsPage extends Page {
             });
             list.addView(row);
         }
+
+        TextView about = Views.emptyLine(a, "Kharcha " + Ui.version(a) + "  \u00b7  data stays on this phone");
+        about.setPadding(0, Ui.dp(a, 24), 0, 0);
+        about.setGravity(android.view.Gravity.CENTER);
+        list.addView(about, new LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT));
     }
 
     private static double sum(Data d, long id) {

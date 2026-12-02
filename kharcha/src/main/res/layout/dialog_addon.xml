@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingRight="22dp"
+    android:paddingTop="10dp">
+
+    <EditText android:id="@+id/da_amount" style="@style/KInput" android:hint="Amount" android:inputType="numberDecimal" />
+
+    <EditText
+        android:id="@+id/da_note"
+        style="@style/KInput"
+        android:layout_marginTop="10dp"
+        android:hint="What for? e.g. Hotel, shopping"
+        android:inputType="textCapSentences"
+        android:maxLines="1" />
+
+    <TextView style="@style/KLabel" android:layout_marginTop="16dp" android:text="Paid by" />
+
+    <RadioGroup
+        android:id="@+id/da_who"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <RadioButton android:id="@+id/da_other" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="Someone else" android:textColor="@color/text" />
+
+        <RadioButton android:id="@+id/da_me" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="12dp" android:text="Me (cash)" android:textColor="@color/text" />
+    </RadioGroup>
+
+    <EditText
+        android:id="@+id/da_person"
+        style="@style/KInput"
+        android:hint="Who? e.g. Wife"
+        android:inputType="textCapWords"
+        android:maxLines="1" />
+
+    <TextView android:id="@+id/da_hint" style="@style/KHint" android:layout_marginTop="8dp" />
+</LinearLayout>

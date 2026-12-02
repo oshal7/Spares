@@ -13,7 +13,7 @@ import android.os.Build;
 
 import com.kharcha.app.R;
 import com.kharcha.app.data.Models.Tag;
-import com.kharcha.app.data.Models.Trip;
+import com.kharcha.app.data.Models.Group;
 import com.kharcha.app.data.Models.Txn;
 import com.kharcha.app.data.Repo;
 import com.kharcha.app.ui.Money;
@@ -62,12 +62,14 @@ public final class Notifier {
         Repo repo = Repo.get(ctx);
         List<Tag> picks = suggestions(repo, t, 2);
 
-        String title = Money.fmt(t.amount) + " spent · " + (t.merchant == null ? "Unknown" : t.merchant);
+        String title = Money.fmt(t.amount) + " spent \u00b7 " + (t.merchant == null ? "Unknown" : t.merchant);
         String text = "Tap a tag, or open for more";
-        if (t.tripId > 0) {
-            Trip trip = repo.trip(t.tripId);
-            if (trip != null) text = "Added to " + trip.name + " · tap a tag";
+        if (t.tagId > 0) {
+            Tag current = repo.tag(t.tagId);
+            if (current != null) text = "Tagged " + current.label() + " like last time \u00b7 tap to change";
         }
+        List<Group> groups = repo.groupsFor(t);
+        if (!groups.isEmpty()) text = "In " + groups.get(0).name + " \u00b7 " + text;
 
         PendingIntent open = QuickTagActivity.pending(ctx, t.id, false);
         Notification.Builder b = new Notification.Builder(ctx, CHANNEL)
@@ -94,12 +96,12 @@ public final class Notifier {
         nm.notify(notificationId(t.id), b.build());
     }
 
-    /** Last tag used at this merchant first, then the most used tags. */
+    /** Last tag used at this shop first (unless it's already applied), then the most used tags. */
     public static List<Tag> suggestions(Repo repo, Txn t, int max) {
         List<Tag> all = repo.tags();
         List<Tag> out = new ArrayList<>();
         long remembered = repo.lastTagForMerchant(t.merchant);
-        if (remembered > 0) {
+        if (remembered > 0 && remembered != t.tagId) {
             for (Tag tag : all) {
                 if (tag.id == remembered) {
                     out.add(tag);
@@ -109,7 +111,7 @@ public final class Notifier {
         }
         for (Tag tag : all) {
             if (out.size() >= max) break;
-            if (tag.id != remembered) out.add(tag);
+            if (tag.id != remembered && tag.id != t.tagId) out.add(tag);
         }
         return out;
     }

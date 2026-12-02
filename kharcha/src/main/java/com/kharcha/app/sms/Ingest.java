@@ -43,7 +43,15 @@ public final class Ingest {
             t.body = text;
             t.ts = ts;
             t.source = Models.SRC_SMS;
-            t.tripId = t.direction == Models.OUT ? repo.tripIdAt(ts) : 0;
+            // Same shop as an earlier tagged spend -> same tag (only when the shop was read from the SMS,
+            // not the bank-code fallback, which would lump unrelated spends together).
+            if (t.direction == Models.OUT && r.merchant != null) {
+                long tag = repo.lastTagForMerchant(r.merchant);
+                if (tag > 0) {
+                    t.tagId = tag;
+                    t.autoTag = true;
+                }
+            }
             repo.insertTxn(t);
         }
         if (live) {

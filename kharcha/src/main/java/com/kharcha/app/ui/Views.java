@@ -12,7 +12,7 @@ import com.kharcha.app.R;
 import com.kharcha.app.data.Models;
 import com.kharcha.app.data.Models.Tag;
 import com.kharcha.app.data.Models.TagStat;
-import com.kharcha.app.data.Models.Trip;
+import com.kharcha.app.data.Models.Group;
 import com.kharcha.app.data.Models.Txn;
 
 import java.util.List;
@@ -23,7 +23,7 @@ final class Views {
 
     private Views() {}
 
-    static View txnRow(final Activity a, ViewGroup parent, final Txn t, Map<Long, Tag> tags, Map<Long, Trip> trips, boolean showTrip) {
+    static View txnRow(final Activity a, ViewGroup parent, final Txn t, Map<Long, Tag> tags) {
         View row = LayoutInflater.from(a).inflate(R.layout.item_txn, parent, false);
         TextView emoji = row.findViewById(R.id.tx_emoji);
         TextView title = row.findViewById(R.id.tx_title);
@@ -35,9 +35,10 @@ final class Views {
         StringBuilder s = new StringBuilder();
         int color = a.getColor(R.color.text);
         String extraText = null;
+        String icon;
 
         if (t.direction == Models.IN) {
-            emoji.setText("↓");
+            icon = "\u2193";
             emoji.setTextColor(a.getColor(R.color.accent));
             s.append(t.kind == Models.KIND_NORMAL ? "Money in" : "Not income");
             amount.setText("+" + Money.fmt(t.amount));
@@ -45,36 +46,35 @@ final class Views {
         } else {
             Tag tag = tags.get(t.tagId);
             if (t.kind == Models.KIND_LENT) {
-                emoji.setText("🤝");
+                icon = "\uD83E\uDD1D";
                 s.append("Lent");
                 if (t.person != null && !t.person.isEmpty()) s.append(" to ").append(t.person);
                 amount.setText(Money.fmt(t.amount));
                 color = a.getColor(R.color.text3);
                 extraText = "not your spend";
             } else if (t.kind == Models.KIND_EXCLUDED) {
-                emoji.setText("↷");
+                icon = "\u21B7";
                 s.append("Not a spend");
                 amount.setText(Money.fmt(t.amount));
                 color = a.getColor(R.color.text3);
                 extraText = "not counted";
             } else {
                 if (tag != null) {
-                    emoji.setText(tag.emoji == null || tag.emoji.isEmpty() ? tag.name.substring(0, 1) : tag.emoji);
+                    icon = tag.emoji == null || tag.emoji.isEmpty() ? "#" : tag.emoji;
                     s.append(tag.name);
+                    if (t.autoTag) s.append(" (auto)");
                 } else {
-                    emoji.setText("?");
+                    icon = "?";
                     emoji.setTextColor(a.getColor(R.color.warn));
                     s.append("Untagged");
                 }
                 amount.setText(Money.fmt(t.myShare));
                 if (t.isSplit()) extraText = "your share of " + Money.fmt(t.amount);
             }
-            if (showTrip && t.tripId > 0) {
-                Trip trip = trips.get(t.tripId);
-                if (trip != null) s.append(" · ").append(trip.name);
-            }
         }
-        s.append(" · ").append(Dates.shortWhen(t.ts));
+        emoji.setText(icon);
+        emoji.setTag(icon);
+        s.append(" \u00b7 ").append(Dates.shortWhen(t.ts));
         sub.setText(s.toString());
         amount.setTextColor(color);
         if (extraText != null) {
@@ -90,6 +90,44 @@ final class Views {
             });
         }
         return row;
+    }
+
+    /** Shows a row as picked (green outline + tick) or back to normal. */
+    static void markSelected(Context c, View row, boolean selected) {
+        TextView emoji = row.findViewById(R.id.tx_emoji);
+        row.setBackgroundResource(selected ? R.drawable.bg_row_selected : R.drawable.bg_row);
+        if (selected) {
+            emoji.setText("\u2713");
+            emoji.setTextColor(c.getColor(R.color.accent_dark));
+            emoji.setBackgroundResource(R.drawable.bg_circle_accent);
+        } else {
+            Object icon = emoji.getTag();
+            emoji.setText(icon == null ? "" : icon.toString());
+            emoji.setTextColor(c.getColor(R.color.text2));
+            emoji.setBackgroundResource(R.drawable.bg_circle);
+        }
+    }
+
+    /** One line about what a group collects, e.g. "1 Dec – 4 Dec · Food, Fuel · swiggy". */
+    static String rules(Group g, Map<Long, Tag> tags) {
+        List<String> parts = new java.util.ArrayList<>();
+        if (g.useDates) parts.add(Dates.range(g.startTs, g.endTs));
+        if (!g.tagIds.isEmpty()) {
+            StringBuilder b = new StringBuilder();
+            for (Long id : g.tagIds) {
+                Tag t = tags.get(id);
+                if (t == null) continue;
+                if (b.length() > 0) b.append(", ");
+                b.append(t.name);
+            }
+            if (b.length() > 0) parts.add(b.toString());
+        }
+        if (g.merchantKw != null && !g.merchantKw.trim().isEmpty()) parts.add("shop: " + g.merchantKw.trim());
+        if (g.minAmt > 0 && g.maxAmt > 0) parts.add(Money.fmt(g.minAmt) + "\u2013" + Money.fmt(g.maxAmt));
+        else if (g.minAmt > 0) parts.add("over " + Money.fmt(g.minAmt));
+        else if (g.maxAmt > 0) parts.add("up to " + Money.fmt(g.maxAmt));
+        if (parts.isEmpty()) return "Spends added by hand";
+        return SpendsPage.join(parts);
     }
 
     static TextView chip(Context c, String text, boolean selected) {

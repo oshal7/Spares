@@ -46,7 +46,7 @@
                 android:visibility="gone" />
         </LinearLayout>
 
-        <TextView android:id="@+id/qt_close" style="@style/KIconBtn" android:text="&#10005;" android:textSize="16sp" />
+        <ImageView android:id="@+id/qt_close" style="@style/KIcon" android:background="@drawable/bg_circle" android:contentDescription="Close" android:src="@drawable/ic_close" android:tint="@color/text" />
     </LinearLayout>
 
     <TextView

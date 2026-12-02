@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingLeft="22dp"
+    android:paddingRight="22dp"
+    android:paddingTop="10dp">
+
+    <TextView android:id="@+id/ds_total" style="@style/KSub" android:layout_marginTop="0dp" />
+
+    <TextView style="@style/KLabel" android:layout_marginTop="14dp" android:text="Your share" />
+
+    <EditText android:id="@+id/ds_share" style="@style/KInput" android:inputType="numberDecimal" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:orientation="horizontal">
+
+        <TextView android:id="@+id/ds_div2" style="@style/KSeg" android:text="&#247; 2" />
+        <TextView android:id="@+id/ds_div3" style="@style/KSeg" android:layout_marginLeft="8dp" android:text="&#247; 3" />
+        <TextView android:id="@+id/ds_div4" style="@style/KSeg" android:layout_marginLeft="8dp" android:text="&#247; 4" />
+        <TextView android:id="@+id/ds_div5" style="@style/KSeg" android:layout_marginLeft="8dp" android:text="&#247; 5" />
+    </LinearLayout>
+
+    <TextView android:id="@+id/ds_others" style="@style/KSub" android:layout_marginTop="12dp" />
+
+    <EditText
+        android:id="@+id/ds_person"
+        style="@style/KInput"
+        android:layout_marginTop="10dp"
+        android:hint="Who owes you? (optional)"
+        android:inputType="textCapWords"
+        android:maxLines="1" />
+</LinearLayout>

@@ -14,7 +14,7 @@ import android.widget.TextView;
 import com.kharcha.app.R;
 import com.kharcha.app.data.Models;
 import com.kharcha.app.data.Models.Tag;
-import com.kharcha.app.data.Models.Trip;
+import com.kharcha.app.data.Models.Group;
 import com.kharcha.app.data.Models.Txn;
 import com.kharcha.app.data.Repo;
 import com.kharcha.app.notify.Notifier;
@@ -53,13 +53,14 @@ public class QuickTagActivity extends Activity {
         Txn txn;
         List<Tag> tags;
         long suggested;
-        Trip trip;
+        Group group;
         int remaining;
     }
 
     private boolean chain;
     private final Set<Long> skipped = new HashSet<>();
     private Txn current;
+    private volatile int learned;
 
     private TextView amount, merchant, trip, count;
     private FlowLayout tagFlow;
@@ -118,7 +119,8 @@ public class QuickTagActivity extends Activity {
             }
             if (s.txn != null) {
                 s.suggested = r.lastTagForMerchant(s.txn.merchant);
-                if (s.txn.tripId > 0) s.trip = r.trip(s.txn.tripId);
+                List<Group> gs = r.groupsFor(s.txn);
+                if (!gs.isEmpty()) s.group = gs.get(0);
             }
             s.remaining = r.untaggedCount();
             return s;
@@ -134,9 +136,9 @@ public class QuickTagActivity extends Activity {
         current = s.txn;
         amount.setText(Money.fmt(current.amount));
         merchant.setText((current.merchant == null ? "Unknown" : current.merchant) + "  ·  " + Dates.shortWhen(current.ts));
-        if (s.trip != null) {
+        if (s.group != null) {
             trip.setVisibility(View.VISIBLE);
-            trip.setText("🧳 " + s.trip.name);
+            trip.setText("In " + s.group.name);
         } else {
             trip.setVisibility(View.GONE);
         }
@@ -151,16 +153,24 @@ public class QuickTagActivity extends Activity {
             TextView c = Views.chip(this, tag.label(), tag.id == current.tagId);
             final long tagId = tag.id;
             final long txnId = current.id;
-            c.setOnClickListener(v -> apply(() -> Repo.get(this).setTag(txnId, tagId)));
+            final String shop = current.merchant;
+            c.setOnClickListener(v -> apply(() -> {
+                Repo r = Repo.get(this);
+                r.setTag(txnId, tagId);
+                learned = r.tagSameShop(shop, tagId, txnId);
+            }));
             tagFlow.addView(c);
         }
         TextView add = Views.chip(this, "+ New tag", false);
         add.setOnClickListener(v -> {
             final long txnId = current.id;
+            final String shop = current.merchant;
             Ui.askText(this, "New tag", "e.g. Petrol, Chai, Gym", null, name ->
                 apply(() -> {
                     Repo r = Repo.get(this);
-                    r.setTag(txnId, r.addTag(name, ""));
+                    long tagId = r.addTag(name, "");
+                    r.setTag(txnId, tagId);
+                    learned = r.tagSameShop(shop, tagId, txnId);
                 }));
         });
         tagFlow.addView(add);
@@ -170,6 +180,8 @@ public class QuickTagActivity extends Activity {
     private void apply(final Runnable write) {
         final Context app = getApplicationContext();
         final long id = current.id;
+        final String shop = current.merchant;
+        learned = 0;
         Ui.async(this, () -> {
             write.run();
             Notifier.cancel(app, id);
@@ -177,6 +189,7 @@ public class QuickTagActivity extends Activity {
             return true;
         }, ok -> {
             DataBus.post();
+            if (learned > 0) Ui.toast(this, "Also tagged " + learned + " more from " + shop);
             if (chain) load(0);
             else finish();
         });

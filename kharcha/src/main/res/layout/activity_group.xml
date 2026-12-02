@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:orientation="vertical">
+
+    <LinearLayout style="@style/KTopBar">
+
+        <ImageView android:id="@+id/gd_back" style="@style/KIcon" android:contentDescription="Back" android:src="@drawable/ic_arrow_back" />
+
+        <TextView android:id="@+id/gd_title" style="@style/KTopTitle" />
+
+        <ImageView android:id="@+id/gd_edit" style="@style/KIcon" android:contentDescription="Edit rules" android:src="@drawable/ic_edit" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="24dp"
+            android:paddingLeft="16dp"
+            android:paddingRight="16dp">
+
+            <TextView android:id="@+id/gd_rules" style="@style/KSub" android:layout_marginTop="0dp" />
+
+            <LinearLayout style="@style/KCard" android:layout_marginTop="14dp">
+
+                <TextView style="@style/KLabel" android:text="Group total" />
+
+                <TextView android:id="@+id/gd_total" style="@style/KBig" />
+
+                <TextView android:id="@+id/gd_split" style="@style/KSub" android:textColor="@color/text" />
+
+                <TextView android:id="@+id/gd_sub" style="@style/KSub" android:textColor="@color/text3" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/gd_add_amount" style="@style/KGhost" android:layout_width="0dp" android:layout_weight="1" android:text="+ Add amount" />
+
+                <TextView android:id="@+id/gd_add_spends" style="@style/KGhost" android:layout_width="0dp" android:layout_marginLeft="10dp" android:layout_weight="1" android:text="+ Pick spends" />
+            </LinearLayout>
+
+            <TextView style="@style/KLabel" android:layout_marginTop="24dp" android:text="By tag" />
+
+            <LinearLayout
+                android:id="@+id/gd_bars"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="vertical" />
+
+            <TextView android:id="@+id/gd_addons_label" style="@style/KLabel" android:layout_marginTop="16dp" android:text="Added by hand" />
+
+            <LinearLayout
+                android:id="@+id/gd_addons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <TextView style="@style/KLabel" android:layout_marginTop="16dp" android:text="Spends" />
+
+            <TextView style="@style/KHint" android:text="Long-press a spend to take it out of this group." />
+
+            <LinearLayout
+                android:id="@+id/gd_list"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:orientation="vertical" />
+
+            <TextView
+                android:id="@+id/gd_empty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="20dp"
+                android:text="No spends in this group yet."
+                android:textColor="@color/text3"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:orientation="horizontal">
+
+                <TextView android:id="@+id/gd_end" style="@style/KButton" android:layout_width="0dp" android:layout_marginRight="10dp" android:layout_weight="1" android:text="End group" />
+
+                <TextView android:id="@+id/gd_delete" style="@style/KGhost" android:layout_width="0dp" android:layout_weight="1" android:text="Delete group" android:textColor="@color/red" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

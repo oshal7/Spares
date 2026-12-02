@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.util.Log;
 
+import com.kharcha.app.data.Models.Txn;
 import com.kharcha.app.data.Repo;
 import com.kharcha.app.ui.DataBus;
 import com.kharcha.app.widget.SpendWidget;
@@ -27,7 +28,10 @@ public class TagActionReceiver extends BroadcastReceiver {
             @Override
             public void run() {
                 try {
-                    Repo.get(app).setTag(txnId, tagId);
+                    Repo repo = Repo.get(app);
+                    repo.setTag(txnId, tagId);
+                    Txn t = repo.txn(txnId);
+                    if (t != null) repo.tagSameShop(t.merchant, tagId, txnId);
                     SpendWidget.refreshAll(app);
                     DataBus.post();
                 } catch (Throwable t) {

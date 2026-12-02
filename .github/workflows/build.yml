@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -39,6 +42,18 @@ jobs:
           name: Kharcha-APK
           path: kharcha/build/outputs/apk/debug/kharcha-debug.apk
           retention-days: 30
+
+      - name: Publish Kharcha release
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          V=$(sed -n 's/^def kharchaVersion = "\(.*\)"/\1/p' kharcha/build.gradle)
+          N=${{ github.run_number }}
+          cp kharcha/build/outputs/apk/debug/kharcha-debug.apk Kharcha.apk
+          cp Kharcha.apk "Kharcha-$V-build$N.apk"
+          gh release create "kharcha-v$V-build$N" Kharcha.apk "Kharcha-$V-build$N.apk" \
+            --title "Kharcha $V (build $N)" --notes-file kharcha/RELEASE_NOTES.md --latest
 
       - name: Build Spares APK
         continue-on-error: true

@@ -24,6 +24,7 @@ public class MainActivity extends Activity {
     long monthStart;
 
     private Page[] pages;
+    private SpendsPage spends;
     private TextView[] tabs;
     private int current = -1;
     private FrameLayout container;
@@ -43,21 +44,15 @@ public class MainActivity extends Activity {
         monthStart = Dates.monthStart(System.currentTimeMillis());
         container = findViewById(R.id.pages);
 
-        pages = new Page[]{new SpendsPage(this), new TripsPage(this), new FlowPage(this), new TagsPage(this)};
+        spends = new SpendsPage(this);
+        pages = new Page[]{spends, new GroupsPage(this), new FlowPage(this), new TagsPage(this)};
         tabs = new TextView[]{
             findViewById(R.id.tab_spends),
-            findViewById(R.id.tab_trips),
+            findViewById(R.id.tab_groups),
             findViewById(R.id.tab_flow),
             findViewById(R.id.tab_tags)
         };
-        String[] labels = {
-            "💸\nSpends",
-            "🧳\nTrips",
-            "⇄\nMoney flow",
-            "🏷\nTags"
-        };
         for (int i = 0; i < tabs.length; i++) {
-            tabs[i].setText(labels[i]);
             final int idx = i;
             tabs[i].setOnClickListener(v -> show(idx));
         }
@@ -86,7 +81,9 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (current > 0) {
+        if (spends != null && spends.isSelecting()) {
+            spends.clearSelection();
+        } else if (current > 0) {
             show(0);
         } else {
             super.onBackPressed();
@@ -94,6 +91,7 @@ public class MainActivity extends Activity {
     }
 
     private void show(int i) {
+        if (i != 0 && spends != null && spends.isSelecting()) spends.clearSelection();
         if (i == current) {
             pages[i].refresh();
             return;

@@ -3,6 +3,8 @@ plugins {
 }
 
 // Kharcha: SMS based expense tracker. No external libraries.
+// The app version. Change this for each release; see RELEASE_NOTES.md.
+def kharchaVersion = "1.1.0"
 android {
     namespace 'com.kharcha.app'
     compileSdk 34
@@ -12,8 +14,9 @@ android {
         minSdk 26
         targetSdk 34
         // Every GitHub build gets a higher number, so a new APK installs over the old one
+        // and keeps your data. Bump kharchaVersion for each release.
         versionCode((System.getenv("GITHUB_RUN_NUMBER") ?: "1") as Integer)
-        versionName "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
+        versionName kharchaVersion + " (build " + (System.getenv("GITHUB_RUN_NUMBER") ?: "local") + ")"
     }
 
     // A fixed key, so updates install over the previous version and your data stays.
